@@ -42,3 +42,12 @@ Name your branches and commits following semantic commit and semantic PR guideli
 ### BONUS : Apollo Client
 
 Bootstrap a new react app, and do chapter 3 again, this time using Apollo Client instead of Redux.
+
+
+## React Native
+
+The same chapters can be done in a React Native environment.
+- Installation of android studio
+  - https://docs.expo.dev/workflow/android-studio-emulator/
+- init react app with expo
+  - https://docs.expo.dev/tutorial/create-your-first-app/
