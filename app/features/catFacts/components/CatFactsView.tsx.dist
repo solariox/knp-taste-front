@@ -1,0 +1,39 @@
+import React from 'react';
+import {useCatFacts} from '../hooks/useCatFacts';
+import {Button} from "@/ui/Button/Button.tsx";
+import {Card, CardContent} from "@/ui/Card/card.tsx";
+
+const CatFactsView: React.FC = () => {
+    const {handleFetchCatFacts, loading, facts, error} = useCatFacts();
+
+    return (
+        <div>
+            <Button className={"w-full"} onClick={handleFetchCatFacts}>Fetch cat facts</Button>
+
+            {loading && <p>Loading...</p>}
+
+            {error && <p role="alert">{error}</p>}
+            <div className="mt-4 grid grid-cols-3 gap-4">
+                {facts.map((fact) => (
+                    <Card
+                        key={fact}
+                        className="relative mx-auto w-full max-w-sm max-h-80 flex items-center justify-center overflow-hidden"
+                        style={{
+                            backgroundImage: `url('https://cataas.com/cat?unique=${encodeURIComponent(fact)}')`,
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center',
+                            minHeight: '16rem',
+                        }}
+                    >
+                        <div className="absolute inset-0 bg-black/40 z-10" />
+                        <CardContent className="relative z-20 flex items-center justify-center text-center text-white font-semibold text-lg">
+                            {fact}
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
+        </div>
+    );
+};
+
+export default CatFactsView;

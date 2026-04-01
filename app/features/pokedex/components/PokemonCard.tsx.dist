@@ -1,0 +1,52 @@
+import {Card, CardContent, CardTitle} from "@/ui/Card/card";
+import {FaHeart, FaRegHeart, FaTrash} from "react-icons/fa";
+
+export function PokemonCard(
+    {
+        pokemon,
+        onToggleFavorite,
+        onRemove,
+    }: {
+        pokemon: any;
+        onToggleFavorite: () => void;
+        onRemove: () => void;
+    }) {
+    return (
+        <Card className="flex flex-col items-center w-full max-w-xs mx-auto relative">
+            <button
+                onClick={onToggleFavorite}
+                className="absolute top-2 left-2 text-red-500 text-xl"
+                aria-label={pokemon.favorite ? "Retirer des favoris" : "Ajouter aux favoris"}
+            >
+                {pokemon.favorite ? <FaHeart/> : <FaRegHeart/>}
+            </button>
+            <button
+                onClick={onRemove}
+                className="absolute top-2 right-2 text-gray-400 hover:text-red-700 text-xl"
+                aria-label="Supprimer"
+            >
+                <FaTrash/>
+            </button>
+            <img
+                src={pokemon.sprites?.front_default}
+                alt={pokemon.name}
+                className="w-24 h-24 mb-2"
+            />
+            <CardContent className="flex flex-col items-center">
+                <CardTitle className="text-xl font-bold capitalize mb-2">
+                    {pokemon.name}
+                </CardTitle>
+                <div className="flex gap-2 mt-2">
+                    {pokemon.types?.map((t: any) => (
+                        <span
+                            key={t.type.name}
+                            className="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded text-xs capitalize"
+                        >
+              {t.type.name}
+            </span>
+                    ))}
+                </div>
+            </CardContent>
+        </Card>
+    );
+}
