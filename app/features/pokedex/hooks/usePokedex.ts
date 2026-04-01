@@ -12,3 +12,5 @@ export function usePokedex() {
 
     return { loading, error, pokemons, search };
 }
+
+export default usePokedex;

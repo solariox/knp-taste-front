@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchCatFactsRequested } from '../state/catFactsSlice.ts';
+import { fetchCatFactsRequested } from '@/app/features/catFacts/state/catFactsSlice';
 import type {AppState} from "@/app/store/configureStore.ts";
 
 export const useCatFacts = () => {
@@ -13,3 +13,5 @@ export const useCatFacts = () => {
 
     return { facts, loading, error, handleFetchCatFacts };
 };
+
+export default useCatFacts;

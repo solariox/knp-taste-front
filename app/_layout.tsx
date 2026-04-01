@@ -32,11 +32,19 @@ export default function RootLayout() {
                 >
                     <Stack.Screen
                         name="index"
-                        options={{ title: 'Home' }}
+                        options={{ title: 'KnpTaste' }}
                     />
                     <Stack.Screen
                         name="helloWorld"
                         options={{ title: 'Hello World' }}
+                    />
+                    <Stack.Screen
+                        name="pokedex"
+                        options={{ title: 'Pokédex' }}
+                    />
+                    <Stack.Screen
+                        name="catFacts"
+                        options={{ title: 'Cat Facts' }}
                     />
                 </Stack>
             </Provider>

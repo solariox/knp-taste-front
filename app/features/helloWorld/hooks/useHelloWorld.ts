@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
-import {sayGoodbye} from '../state/helloWorldSlice.ts';
+import {sayGoodbye} from '@/app/features/helloWorld/state/helloWorldSlice';
 import type {AppState} from "@/app/store/configureStore.ts";
 
 export const useHelloWorld = () => {
@@ -10,3 +10,5 @@ export const useHelloWorld = () => {
 
     return { message, handleGoodbye };
 };
+
+export default useHelloWorld;

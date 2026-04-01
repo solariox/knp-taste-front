@@ -10,3 +10,5 @@ export function usePokedexApollo() {
         pokemons: data?.pokemon ? [data.pokemon] : [],
     };
 }
+
+export default usePokedexApollo;
