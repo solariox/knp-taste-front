@@ -1,23 +1,38 @@
-// app/features/pokedex/components/PokemonCard.tsx
 import { View, Image, Text, Pressable, StyleSheet } from 'react-native';
 
+import type { Pokemon } from '../state/pokedexSlice';
+
 export function PokemonCard({
-                                pokemon,
-                                onToggleFavorite,
-                                onRemove,
-                            }: {
-    pokemon: any;
+    pokemon,
+    onPress,
+    onToggleFavorite,
+    onRemove,
+}: {
+    pokemon: Pokemon;
+    onPress: () => void;
     onToggleFavorite: () => void;
     onRemove: () => void;
 }) {
     return (
-        <View style={styles.card}>
-            <Pressable style={styles.favoriteButton} onPress={onToggleFavorite}>
+        <Pressable style={styles.card} onPress={onPress}>
+            <Pressable
+                style={styles.favoriteButton}
+                onPress={(event) => {
+                    event.stopPropagation();
+                    onToggleFavorite();
+                }}
+            >
                 <Text style={styles.favoriteIcon}>
                     {pokemon.favorite ? '❤️' : '🤍'}
                 </Text>
             </Pressable>
-            <Pressable style={styles.deleteButton} onPress={onRemove}>
+            <Pressable
+                style={styles.deleteButton}
+                onPress={(event) => {
+                    event.stopPropagation();
+                    onRemove();
+                }}
+            >
                 <Text style={styles.deleteIcon}>🗑️</Text>
             </Pressable>
             <Image
@@ -26,13 +41,13 @@ export function PokemonCard({
             />
             <Text style={styles.title}>{pokemon.name}</Text>
             <View style={styles.typesContainer}>
-                {pokemon.types?.map((t: any) => (
+                {pokemon.types?.map((t) => (
                     <View key={t.type.name} style={styles.typeTag}>
                         <Text style={styles.typeText}>{t.type.name}</Text>
                     </View>
                 ))}
             </View>
-        </View>
+        </Pressable>
     );
 }
 

@@ -1,5 +1,5 @@
 import {gql, type TypedDocumentNode} from '@apollo/client';
-import type PokemonApiResponse from "@/features/pokedex/types/Pokemon.types.ts";
+import PokemonApiResponse from "@/app/features/pokedex/types/Pokemon.types";
 
 export const SEARCH_POKEMON: TypedDocumentNode<PokemonApiResponse['data'], { name: string }> = gql`
   query SearchPokemon($name: String!) {

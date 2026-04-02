@@ -1,4 +1,3 @@
-// app/features/pokedex/components/PokedexView.tsx
 import React, { useState } from 'react';
 import {
     View,
@@ -12,12 +11,14 @@ import {
 import { useDispatch } from 'react-redux';
 import { usePokedex } from '../hooks/usePokedex';
 import { usePokedexApollo } from '../hooks/usePokedexApollo';
-import { removePokemon, toggleFavorite } from '../state/pokedexSlice';
+import { removePokemon, toggleFavorite, type Pokemon } from '../state/pokedexSlice';
 import { PokemonCard } from './PokemonCard';
+import { PokemonModal } from './PokemonModal';
 
 const PokedexView: React.FC = () => {
     const [input, setInput] = useState('');
     const [provider, setProvider] = useState<'redux' | 'apollo'>('redux');
+    const [selectedPokemon, setSelectedPokemon] = useState<Pokemon | null>(null);
     const dispatch = useDispatch();
 
     const pokedexRedux = usePokedex();
@@ -74,6 +75,7 @@ const PokedexView: React.FC = () => {
                 renderItem={({ item }) => (
                     <PokemonCard
                         pokemon={item}
+                        onPress={() => setSelectedPokemon(item)}
                         onToggleFavorite={() => dispatch(toggleFavorite(item.name))}
                         onRemove={() => dispatch(removePokemon(item.name))}
                     />
@@ -82,6 +84,16 @@ const PokedexView: React.FC = () => {
                 numColumns={2}
                 columnWrapperStyle={styles.row}
                 contentContainerStyle={styles.listContent}
+            />
+
+            <PokemonModal
+                pokemon={selectedPokemon}
+                onClose={() => setSelectedPokemon(null)}
+                onToggleFavorite={(name) => dispatch(toggleFavorite(name))}
+                onRemove={(name) => {
+                    dispatch(removePokemon(name));
+                    setSelectedPokemon(null);
+                }}
             />
         </View>
     );

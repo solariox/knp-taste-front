@@ -51,3 +51,12 @@ The same chapters can be done in a React Native environment.
   - https://docs.expo.dev/workflow/android-studio-emulator/
 - init react app with expo
   - https://docs.expo.dev/tutorial/create-your-first-app/
+
+from this fresh start, there is a lot a boilerplates were I did a look up to, but i quickly removed all of this to start from a clean slate, using the given clean up script.
+Then, I picked /features from the pokemon branch, and adapted it by:
+- rewriting html into react native components
+- removing all the css and replacing it with react native stylesheets
+- removing all of the html components tests
+- Rewrite index.tsx and _layout.tsx
+  - _layout.tsx is the main wrapper of the app, it should includes the provider, and all pages components
+  - index.tsx is the entry point of the app, and is a simple component

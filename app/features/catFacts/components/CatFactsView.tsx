@@ -1,4 +1,3 @@
-// app/features/catFacts/components/CatFactsView.tsx
 import React from 'react';
 import {
     View,
@@ -8,6 +7,7 @@ import {
     ImageBackground,
     StyleSheet,
     ActivityIndicator,
+    Button,
 } from 'react-native';
 import { useCatFacts } from '../hooks/useCatFacts';
 
